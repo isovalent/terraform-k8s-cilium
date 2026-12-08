@@ -1,3 +1,22 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "description": "Limit concurrent GitHub Actions update PRs.",
+      "matchManagers": ["github-actions"],
+      "prConcurrentLimit": 1
+    },
+    {
+      "description": "Merge HashiCorp Terraform provider updates manually.",
+      "matchDatasources": ["terraform-provider"],
+      "matchPackageNames": ["hashicorp/*", "registry.terraform.io/hashicorp/*"],
+      "automerge": false
+    },
+    {
+      "description": "Merge Terraform CLI updates manually.",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["hashicorp/terraform"],
+      "automerge": false
+    }
+  ]
 }
