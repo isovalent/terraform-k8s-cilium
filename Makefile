@@ -1,11 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: docs
 .DEFAULT_GOAL := help
-
-## Generate/update terraform docs inside README.md (https://terraform-docs.io/user-guide/introduction/)
-docs:
-	terraform-docs .
 
 # COLORS
 GREEN  := $(shell tput -Txterm setaf 2)
